@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.minisiem.DashboardController">
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0"/>
+    </padding>
+
+    <!-- Header Title & Action Buttons -->
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;"
+               text="Mini-SIEM: Server Log Analyzer"/>
+        <Button onAction="#onLoadDefaultLog" text="Load server.log"/>
+        <Button onAction="#onOpenLogFile" text="Browse Log File..."/>
+        <Button onAction="#onExportReport" text="Export Alert Report"/>
+    </HBox>
+
+    <!-- Summary Counters Bar -->
+    <HBox spacing="20.0" style="-fx-background-color: #f0f2f5; -fx-padding: 10; -fx-background-radius: 5;">
+        <Label fx:id="totalLogsLabel" style="-fx-font-weight: bold;" text="Total Logs: 0"/>
+        <Label fx:id="uniqueIpsLabel" style="-fx-font-weight: bold;" text="Unique IPs: 0"/>
+        <Label fx:id="successLogsLabel" style="-fx-text-fill: green; -fx-font-weight: bold;" text="Successful: 0"/>
+        <Label fx:id="failedLogsLabel" style="-fx-text-fill: #cc0000; -fx-font-weight: bold;" text="Failed: 0"/>
+        <Label fx:id="alertCountLabel" style="-fx-text-fill: #b30000; -fx-font-weight: bold;" text="Alerts: 0"/>
+    </HBox>
+
+    <!-- Parsed Log Events Table -->
+    <TableView fx:id="logTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="timestampCol" prefWidth="220.0" text="Timestamp"/>
+            <TableColumn fx:id="ipCol" prefWidth="200.0" text="IP Address"/>
+            <TableColumn fx:id="statusCol" prefWidth="200.0" text="Event Status"/>
+        </columns>
+    </TableView>
+
+    <!-- Security Alerts Panel -->
+    <Label style="-fx-font-weight: bold;"
+           text="Triggered Security Alerts (Threshold: 3+ Failed Attempts):"/>
+    <ListView fx:id="alertListView" prefHeight="130.0"/>
+
+    <!-- Bottom Status Bar -->
+    <Label fx:id="statusMessageLabel" text="Status: Ready. Click 'Load server.log' or browse a file."/>
+</VBox>
